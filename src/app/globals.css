@@ -1,26 +1,339 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette */
+  --sky: #7aa4ee;
+  --deep: #472575;
+  --paper: #efefef;
+  --peri: #b5c2fb;
+  --neon: #d28eff;
+  --mist: #d7dcff;
+
+  --bg: var(--paper);
+  --text: #1f1230;
+  --muted: rgba(31, 18, 48, 0.65);
+  --border: rgba(71, 37, 117, 0.14);
+
+  /* Star variables (set by EtherealWavesBG useEffect) */
+  --stars-small: none;
+  --stars-medium: none;
+  --stars-big: none;
+  
+}
+/* ================================
+   SEAKING — FULL BLEED BRAND
+================================ */
+
+/* ================================
+   SEAKING — GRADIENT FILL SWEEP
+================================ */
+
+.seaking-brand {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 4rem 0;
 }
 
+.seakingFill {
+  font-family: "Clash Display", sans-serif;
+  font-size: clamp(6rem, 18vw, 22rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  margin: 0;
+
+  background-image: linear-gradient(
+    0deg,
+    #7aa4ee 0%,
+    #9b7cff 30%,
+    #b874ff 60%,
+    #7aa4ee 100%
+  );
+
+  background-size: 200% 100%;
+  background-position: 100% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  text-shadow:
+    0 3px 8px rgba(90,80,200,0.15),
+    0 1px 0 rgba(255,255,255,0.3);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade {
+  animation: fade 0.25s ease-out;
+}
+
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 640px at 18% 14%, rgb(122, 165, 238), transparent 62%),
+    radial-gradient(960px 620px at 82% 18%, rgba(210, 142, 255, 0.18), transparent 64%),
+    radial-gradient(1200px 880px at 50% 88%, rgb(181, 194, 251), transparent 62%),
+    linear-gradient(to bottom, rgba(215, 220, 255, 0.52), rgba(239, 239, 239, 1) 42%),
+    #efefef;
+
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   ETHEREAL BG WRAPPER (THIS MAKES IT VISIBLE)
+========================================================= */
+.ethereal-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.88; /* <- increase/decrease if you want */
+  pointer-events: none;
+}
+
+/* Flowing wave container */
+.wave-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Main background - VIBRANT blue gradient */
+.background-container {
+  background: linear-gradient(135deg, 
+    #9daffc 0%, 
+    #93b5fb 25%, 
+    #79a0f0 50%, 
+    #7b92f3 75%, 
+    #b4bffd 100%
+  );
+}
+
+/* Keep only the particle dots visible with blue colors */
+.flow-wave-1 {
+  background: linear-gradient(90deg, 
+    rgba(157, 175, 252, 0) 0%, 
+    rgba(157, 175, 252, 0.6) 10%, 
+    rgba(123, 146, 243, 0.7) 25%, 
+    rgba(180, 191, 253, 0.5) 40%, 
+    rgba(160, 196, 253, 0.4) 50%, 
+    rgba(121, 160, 240, 0.6) 55%, 
+    rgba(157, 175, 252, 0.5) 70%, 
+    rgba(160, 196, 253, 0.5) 85%, 
+    rgba(157, 175, 252, 0) 100%);
+  animation: flow-horizontal 40s linear infinite;
+  opacity: 0.7;
+}
+
+.flow-wave-2 {
+  background: linear-gradient(90deg, 
+    rgba(160, 196, 253, 0) 0%, 
+    rgba(180, 191, 253, 0.5) 15%, 
+    rgba(157, 175, 252, 0.7) 30%, 
+    rgba(147, 181, 251, 0.3) 42%, 
+    rgba(121, 160, 240, 0.6) 45%, 
+    rgba(123, 146, 243, 0.6) 60%, 
+    rgba(157, 175, 252, 0.5) 75%, 
+    rgba(180, 191, 253, 0.4) 90%, 
+    rgba(123, 146, 243, 0) 100%);
+  animation: flow-horizontal 50s linear infinite;
+  animation-delay: -10s;
+  opacity: 0.65;
+}
+
+.flow-wave-3 {
+  background: linear-gradient(90deg, 
+    rgba(123, 146, 243, 0) 0%, 
+    rgba(121, 160, 240, 0.6) 20%, 
+    rgba(180, 191, 253, 0.6) 35%, 
+    rgba(196, 204, 255, 0.4) 48%, 
+    rgba(157, 175, 252, 0.7) 50%, 
+    rgba(121, 160, 240, 0.55) 65%, 
+    rgba(160, 196, 253, 0.55) 80%, 
+    rgba(123, 146, 243, 0) 100%);
+  animation: flow-horizontal 45s linear infinite;
+  animation-delay: -20s;
+  opacity: 0.65;
+}
+
+.flow-wave-4 {
+  background: linear-gradient(90deg, 
+    rgba(121, 160, 240, 0) 0%, 
+    rgba(157, 175, 252, 0.55) 12%, 
+    rgba(123, 146, 243, 0.65) 28%, 
+    rgba(180, 191, 253, 0.55) 44%, 
+    rgba(147, 181, 251, 0.3) 52%, 
+    rgba(121, 160, 240, 0.5) 60%, 
+    rgba(160, 196, 253, 0.6) 76%, 
+    rgba(121, 160, 240, 0) 100%);
+  animation: flow-horizontal 55s linear infinite;
+  animation-delay: -30s;
+  opacity: 0.65;
+}
+
+@keyframes slide {
+  from { right: -25vw; }
+  to   { right: 125vw; }
+}
+
+/* Rainbow instances - Updated with your blue palette */
+.r1 { --dur: 43.2s; --delay: 0s;     box-shadow: -130px 0 80px 40px rgba(222,232,252,0.4), -50px 0 50px 25px rgba(157,175,252,0.6), 0 0 50px 25px rgba(121,160,240,0.6), 50px 0 50px 25px rgba(160,196,253,0.5), 130px 0 80px 40px rgba(239,250,255,0.4); }
+.r2 { --dur: 41.4s; --delay: -1.8s;  box-shadow: -130px 0 80px 40px rgba(222,232,252,0.4), -50px 0 50px 25px rgba(180,191,253,0.6), 0 0 50px 25px rgba(123,146,243,0.5), 50px 0 50px 25px rgba(157,175,252,0.6), 130px 0 80px 40px rgba(239,250,255,0.4); }
+.r3 { --dur: 39.6s; --delay: -3.6s;  box-shadow: -130px 0 80px 40px rgba(222,232,252,0.4), -50px 0 50px 25px rgba(121,160,240,0.5), 0 0 50px 25px rgba(157,175,252,0.6), 50px 0 50px 25px rgba(180,191,253,0.6), 130px 0 80px 40px rgba(239,250,255,0.4); }
+.r4 { --dur: 37.8s; --delay: -5.4s;  box-shadow: -130px 0 80px 40px rgba(222,232,252,0.4), -50px 0 50px 25px rgba(157,175,252,0.6), 0 0 50px 25px rgba(180,191,253,0.6), 50px 0 50px 25px rgba(121,160,240,0.5), 130px 0 80px 40px rgba(239,250,255,0.4); }
+.r5 { --dur: 36s;   --delay: -7.2s;  box-shadow: -130px 0 80px 40px rgba(222,232,252,0.4), -50px 0 50px 25px rgba(180,191,253,0.6), 0 0 50px 25px rgba(160,196,253,0.5), 50px 0 50px 25px rgba(157,175,252,0.6), 130px 0 80px 40px rgba(239,250,255,0.4); }
+.r6 { --dur: 34.2s; --delay: -9s;    box-shadow: -130px 0 80px 40px rgba(222,232,252,0.4), -50px 0 50px 25px rgba(123,146,243,0.5), 0 0 50px 25px rgba(180,191,253,0.6), 50px 0 50px 25px rgba(157,175,252,0.6), 130px 0 80px 40px rgba(239,250,255,0.4); }
+.r7 { --dur: 32.4s; --delay: -10.8s; box-shadow: -130px 0 80px 40px rgba(222,232,252,0.4), -50px 0 50px 25px rgba(157,175,252,0.6), 0 0 50px 25px rgba(121,160,240,0.5), 50px 0 50px 25px rgba(180,191,253,0.6), 130px 0 80px 40px rgba(239,250,255,0.4); }
+.r8 { --dur: 30.6s; --delay: -12.6s; box-shadow: -130px 0 80px 40px rgba(222,232,252,0.4), -50px 0 50px 25px rgba(180,191,253,0.6), 0 0 50px 25px rgba(157,175,252,0.6), 50px 0 50px 25px rgba(160,196,253,0.5), 130px 0 80px 40px rgba(239,250,255,0.4); }
+.h {
+  box-shadow: 0 0 50vh 40vh rgba(255, 255, 255, 0.15);
+  width: 100vw;
+  height: 0;
+  bottom: 0;
+  left: 0;
+  position: absolute;
+}
+.v {
+  box-shadow: 0 0 35vw 25vw rgba(255, 255, 255, 0.15);
+  width: 0;
+  height: 100vh;
+  bottom: 0;
+  left: 0;
+  position: absolute;
+}
+
+/* Ambient glow */
+.ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 1200px 700px at 15% 40%, rgba(46, 112, 226, 0.812) 0%, transparent 60%),
+    radial-gradient(ellipse 1000px 600px at 85% 60%, rgba(96, 121, 233, 0.905) 0%, transparent 60%),
+    radial-gradient(ellipse 800px 450px at 50% 50%, rgba(40, 81, 158, 0.908) 0%, transparent 50%),
+    radial-gradient(ellipse 900px 500px at 50% 80%, rgba(36, 90, 190, 0.655) 0%, transparent 50%);
+  animation: ambient-pulse 20s ease-in-out infinite;
+}
+
+@keyframes ambient-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
+}
+
+/* Glass overlay */
+.glass-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(215, 225, 243, 0.818) 0%,
+    hsla(217, 56%, 48%, 0.989) 50%,
+    rgba(255, 255, 255, 0.981) 100%);
+}
+
+/* Stars */
+#stars, #stars2, #stars3 { position: absolute; top: 0; left: 0; }
+
+#stars {
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  box-shadow: var(--stars-small);
+  animation: animStar 70s linear infinite;
+}
+#stars:after {
+  content: "";
+  position: absolute;
+  top: 2000px;
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  box-shadow: var(--stars-small);
+}
+
+#stars2 {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: var(--stars-medium);
+  animation: animStar 120s linear infinite;
+}
+#stars2:after {
+  content: "";
+  position: absolute;
+  top: 2000px;
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: var(--stars-medium);
+}
+
+#stars3 {
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow: var(--stars-big);
+  animation: animStar 180s linear infinite;
+}
+#stars3:after {
+  content: "";
+  position: absolute;
+  top: 2000px;
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow: var(--stars-big);
+}
+
+@keyframes animStar {
+  from { transform: translateY(0px); }
+  to   { transform: translateY(-2000px); }
+}
+
+/* Soft edge fade */
+.edge-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(122, 164, 238, 0.12) 0%,
+    transparent 10%,
+    transparent 90%,
+    rgba(160, 181, 232, 0.12) 100%
+  );
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .flow-wave,
+  .rainbow,
+  #stars,
+  #stars2,
+  #stars3,
+  .ambient-glow {
+    animation: none !important;
+  }
 }
